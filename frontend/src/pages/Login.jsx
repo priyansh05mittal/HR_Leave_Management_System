@@ -75,13 +75,6 @@ export default function Login() {
             Sign up
           </Link>
         </p>
-
-        <div className="mt-6 pt-6 border-t border-slate-200">
-          <p className="text-xs text-slate-500 text-center mb-2">Demo Credentials:</p>
-          <p className="text-xs text-slate-500 text-center">
-            Admin: admin@company.com / admin123
-          </p>
-        </div>
       </div>
     </div>
   );
