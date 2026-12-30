@@ -52,12 +52,12 @@ app.use(express.json());
 app.use(
   cors({
     origin: [
-      "http://localhost:5173",          // local frontend
-      "http://localhost:3000",          // CRA (if used)
-      "https://hr-leave-management-system-pi.vercel.app" // replace after Vercel deploy
+      "http://localhost:5173", // local frontend
+      "http://localhost:3000", // CRA (if used)
+      "https://hr-leave-management-system-one.vercel.app", // replace after Vercel deploy
     ],
     credentials: true,
-  })
+  }),
 );
 
 /* -------------------- ROUTES -------------------- */
