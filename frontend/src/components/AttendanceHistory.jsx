@@ -1,14 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import api from '../utils/api';
 
-interface Attendance {
-  _id: string;
-  date: string;
-  status: 'Present' | 'Absent';
-}
-
 export default function AttendanceHistory() {
-  const [attendance, setAttendance] = useState<Attendance[]>([]);
+  const [attendance, setAttendance] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -20,7 +14,7 @@ export default function AttendanceHistory() {
     try {
       const response = await api.get('/attendance/my-attendance');
       setAttendance(response.data.attendance);
-    } catch (err: any) {
+    } catch (err) {
       setError(err.response?.data?.message || 'Failed to fetch attendance');
     } finally {
       setLoading(false);

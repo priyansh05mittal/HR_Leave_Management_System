@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import api from '../utils/api';
 
 export default function MarkAttendance() {
-  const [status, setStatus] = useState<'Present' | 'Absent'>('Present');
+  const [status, setStatus] = useState('Present');
   const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
@@ -18,7 +18,7 @@ export default function MarkAttendance() {
       setIsError(false);
       setDate(new Date().toISOString().split('T')[0]);
       setTimeout(() => setMessage(''), 3000);
-    } catch (err: any) {
+    } catch (err) {
       setMessage(err.response?.data?.message || 'Failed to mark attendance');
       setIsError(true);
     } finally {

@@ -1,15 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import api from '../utils/api';
 
-interface Attendance {
-  _id: string;
-  userId: { _id: string; name: string; email: string };
-  date: string;
-  status: 'Present' | 'Absent';
-}
-
 export default function AllAttendanceTable() {
-  const [attendance, setAttendance] = useState<Attendance[]>([]);
+  const [attendance, setAttendance] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [filterDate, setFilterDate] = useState('');
@@ -23,7 +16,7 @@ export default function AllAttendanceTable() {
       const params = filterDate ? { date: filterDate } : {};
       const response = await api.get('/attendance/all', { params });
       setAttendance(response.data.attendance);
-    } catch (err: any) {
+    } catch (err) {
       setError(err.response?.data?.message || 'Failed to fetch attendance');
     } finally {
       setLoading(false);

@@ -1,22 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import api from '../utils/api';
 
-interface Leave {
-  _id: string;
-  userId: { _id: string; name: string; email: string };
-  leaveType: string;
-  startDate: string;
-  endDate: string;
-  totalDays: number;
-  reason: string;
-  status: 'Pending' | 'Approved' | 'Rejected';
-}
-
 export default function LeaveApprovalTable() {
-  const [leaves, setLeaves] = useState<Leave[]>([]);
+  const [leaves, setLeaves] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [actionLoading, setActionLoading] = useState<string | null>(null);
+  const [actionLoading, setActionLoading] = useState(null);
 
   useEffect(() => {
     fetchLeaves();
@@ -26,42 +15,42 @@ export default function LeaveApprovalTable() {
     try {
       const response = await api.get('/leave/all');
       setLeaves(response.data.leaves);
-    } catch (err: any) {
+    } catch (err) {
       setError(err.response?.data?.message || 'Failed to fetch leaves');
     } finally {
       setLoading(false);
     }
   };
 
-  const handleApprove = async (id: string) => {
+  const handleApprove = async (id) => {
     setActionLoading(id);
     try {
       await api.put(`/leave/${id}/approve`);
       setLeaves(leaves.map((leave) =>
-        leave._id === id ? { ...leave, status: 'Approved' as const } : leave
+        leave._id === id ? { ...leave, status: 'Approved' } : leave
       ));
-    } catch (err: any) {
+    } catch (err) {
       alert(err.response?.data?.message || 'Failed to approve leave');
     } finally {
       setActionLoading(null);
     }
   };
 
-  const handleReject = async (id: string) => {
+  const handleReject = async (id) => {
     setActionLoading(id);
     try {
       await api.put(`/leave/${id}/reject`);
       setLeaves(leaves.map((leave) =>
-        leave._id === id ? { ...leave, status: 'Rejected' as const } : leave
+        leave._id === id ? { ...leave, status: 'Rejected' } : leave
       ));
-    } catch (err: any) {
+    } catch (err) {
       alert(err.response?.data?.message || 'Failed to reject leave');
     } finally {
       setActionLoading(null);
     }
   };
 
-  const getStatusColor = (status: string) => {
+  const getStatusColor = (status) => {
     switch (status) {
       case 'Approved':
         return 'bg-green-50 text-green-700 border-green-200';

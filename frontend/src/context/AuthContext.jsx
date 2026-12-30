@@ -1,28 +1,11 @@
 import React, { createContext, useState, useCallback, useEffect } from 'react';
 import api from '../utils/api';
 
-interface User {
-  id: string;
-  name: string;
-  email: string;
-  role: 'employee' | 'admin';
-  leaveBalance: number;
-}
+export const AuthContext = createContext(undefined);
 
-interface AuthContextType {
-  user: User | null;
-  token: string | null;
-  loading: boolean;
-  login: (email: string, password: string) => Promise<void>;
-  signup: (name: string, email: string, password: string) => Promise<void>;
-  logout: () => void;
-}
-
-export const AuthContext = createContext<AuthContextType | undefined>(undefined);
-
-export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [user, setUser] = useState<User | null>(null);
-  const [token, setToken] = useState<string | null>(null);
+export const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
+  const [token, setToken] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -36,7 +19,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setLoading(false);
   }, []);
 
-  const login = useCallback(async (email: string, password: string) => {
+  const login = useCallback(async (email, password) => {
     try {
       const response = await api.post('/auth/login', { email, password });
       const { token: newToken, user: newUser } = response.data;
@@ -46,12 +29,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       setToken(newToken);
       setUser(newUser);
-    } catch (error: any) {
+    } catch (error) {
       throw new Error(error.response?.data?.message || 'Login failed');
     }
   }, []);
 
-  const signup = useCallback(async (name: string, email: string, password: string) => {
+  const signup = useCallback(async (name, email, password) => {
     try {
       const response = await api.post('/auth/signup', { name, email, password });
       const { token: newToken, user: newUser } = response.data;
@@ -61,7 +44,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       setToken(newToken);
       setUser(newUser);
-    } catch (error: any) {
+    } catch (error) {
       throw new Error(error.response?.data?.message || 'Signup failed');
     }
   }, []);

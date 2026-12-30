@@ -1,11 +1,7 @@
 import React, { useState } from 'react';
 import api from '../utils/api';
 
-interface Props {
-  onSuccess: () => void;
-}
-
-export default function ApplyLeaveForm({ onSuccess }: Props) {
+export default function ApplyLeaveForm({ onSuccess }) {
   const [leaveType, setLeaveType] = useState('Casual');
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
@@ -14,7 +10,7 @@ export default function ApplyLeaveForm({ onSuccess }: Props) {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState('');
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     setSuccess('');
@@ -37,7 +33,7 @@ export default function ApplyLeaveForm({ onSuccess }: Props) {
       setTimeout(() => {
         onSuccess();
       }, 1000);
-    } catch (err: any) {
+    } catch (err) {
       setError(err.response?.data?.message || 'Failed to apply leave');
     } finally {
       setLoading(false);

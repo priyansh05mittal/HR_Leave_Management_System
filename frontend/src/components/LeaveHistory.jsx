@@ -1,21 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import api from '../utils/api';
 
-interface Leave {
-  _id: string;
-  leaveType: string;
-  startDate: string;
-  endDate: string;
-  totalDays: number;
-  reason: string;
-  status: 'Pending' | 'Approved' | 'Rejected';
-}
-
 export default function LeaveHistory() {
-  const [leaves, setLeaves] = useState<Leave[]>([]);
+  const [leaves, setLeaves] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editingId, setEditingId] = useState(null);
 
   useEffect(() => {
     fetchLeaves();
@@ -25,14 +15,14 @@ export default function LeaveHistory() {
     try {
       const response = await api.get('/leave/my-leaves');
       setLeaves(response.data.leaves);
-    } catch (err: any) {
+    } catch (err) {
       setError(err.response?.data?.message || 'Failed to fetch leaves');
     } finally {
       setLoading(false);
     }
   };
 
-  const handleCancel = async (id: string) => {
+  const handleCancel = async (id) => {
     if (!window.confirm('Are you sure you want to cancel this leave request?')) {
       return;
     }
@@ -40,12 +30,12 @@ export default function LeaveHistory() {
     try {
       await api.delete(`/leave/${id}`);
       setLeaves(leaves.filter((leave) => leave._id !== id));
-    } catch (err: any) {
+    } catch (err) {
       setError(err.response?.data?.message || 'Failed to cancel leave');
     }
   };
 
-  const getStatusColor = (status: string) => {
+  const getStatusColor = (status) => {
     switch (status) {
       case 'Approved':
         return 'bg-green-50 text-green-700 border-green-200';
